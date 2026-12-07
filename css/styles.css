@@ -56,7 +56,9 @@ button { font: inherit; cursor: pointer; }
   gap: 20px; padding: 16px var(--pad); transition: background .4s, padding .4s;
 }
 .nav.scrolled { background: rgba(5,5,5,.8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding-block: 10px; }
-.logo { font-size: 20px; }
+.logo { font-size: 20px; display: inline-flex; align-items: center; gap: 10px; }
+.logo img { width: 30px; height: 30px; flex: none; transition: transform .4s; }
+.logo:hover img { transform: rotate(-8deg) scale(1.06); }
 .logo i { font-style: normal; font-size: .5em; vertical-align: super; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .nav-links { display: flex; gap: 30px; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; font-weight: 600; }
 .nav-links a { color: #bdb8b2; transition: color .25s; }
