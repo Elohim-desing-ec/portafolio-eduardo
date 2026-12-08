@@ -675,3 +675,13 @@ a.ph:hover::after { opacity: 1; transform: none; }
   .church-text .title-lg { font-size: clamp(20px, 6.6vw, 36px); }
   .mail { font-size: clamp(15px, 4.6vw, 20px); }
 }
+
+/* Celular/tablet: figuras decorativas detrás del texto y en las esquinas */
+.about > :not(.orb):not(.cube) { position: relative; z-index: 3; }
+@media (max-width: 860px) {
+  .about .orb, .about .cube { z-index: 0; opacity: .85; }
+  .o4 { width: 64px; height: 64px; left: -18px; top: 12%; }
+  .o5 { width: 40px; height: 40px; right: 5%; top: 5%; }
+  .cube { width: 44px; height: 44px; right: 5%; bottom: 4%; }
+  .o7 { width: 70px; height: 70px; left: -26px; top: -46px; }
+}
