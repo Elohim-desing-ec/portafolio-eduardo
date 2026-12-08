@@ -627,7 +627,7 @@ a.ph:hover::after { opacity: 1; transform: none; }
 .brand-col { display: flex; flex-direction: column; gap: 12px; }
 .brand-col .brand-hero { flex: 1; min-height: 320px; border-radius: 26px; }
 .brand-col .brand-overlay { padding: 28px; }
-.brand-col .brand-logo { width: min(240px, 62%); margin: 2px 0 10px; }
+.brand-col .brand-logo { position: static; inset: auto; width: min(240px, 62%); height: auto; object-fit: contain; margin: 2px 0 10px; }
 .brand-col .brand-claim { font-size: 14px; margin-bottom: 18px; }
 .brand-col .brand-items { grid-template-rows: none; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .brand-col .brand-items .ph.product { aspect-ratio: 1; min-height: 0; border-radius: 18px; }
@@ -666,3 +666,12 @@ a.ph:hover::after { opacity: 1; transform: none; }
   filter: blur(28px);
 }
 .hero-photo img { filter: drop-shadow(0 0 1px rgba(255,255,255,.25)) drop-shadow(0 20px 40px rgba(0,0,0,.6)); }
+
+/* Celulares: títulos grandes sin cortarse */
+@media (max-width: 560px) {
+  .title-xl { font-size: clamp(28px, 10vw, 44px); }
+  .title-lg { font-size: clamp(24px, 7.6vw, 36px); }
+  .church-text { padding: 26px 22px; }
+  .church-text .title-lg { font-size: clamp(20px, 6.6vw, 36px); }
+  .mail { font-size: clamp(15px, 4.6vw, 20px); }
+}
