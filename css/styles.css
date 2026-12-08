@@ -632,7 +632,7 @@ a.ph:hover::after { opacity: 1; transform: none; }
 .brand-col .brand-items { grid-template-rows: none; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .brand-col .brand-items .ph.product { aspect-ratio: 1; min-height: 0; border-radius: 18px; }
 .brand-col .brand-items .ph.product img { padding: 0; object-fit: cover; }
-.brand-col .brand-items .ph.product p { font-size: 10px; left: 10px; bottom: 10px; }
+.brand-col .brand-items .ph.product p { font-size: 10px; left: 8px; right: 8px; bottom: 8px; width: fit-content; max-width: calc(100% - 16px); line-height: 1.2; }
 
 .brand-layout .elohim-precios { margin-top: 0; padding: 22px; border-radius: 26px; }
 .brand-layout .ep-head { margin-bottom: 16px; align-items: center; }
