@@ -2,7 +2,7 @@
    PRECIOS — edita aquí para cambiar planes y valores.
    featured: true marca el plan "MÁS ELEGIDO".
    ========================================================= */
-const WHATSAPP = '593967246940';
+const WHATSAPP = '593969897356';
 
 const PRECIOS = [
   {
@@ -88,6 +88,22 @@ const PRECIOS = [
     extrasTitle: 'Adicionales',
     extras: [['Hora extra de grabación', '$25 / hora'], ['Reel adicional (hasta 60 s)', '$20 c/u'], ['Combo cobertura foto + video (mismo evento)', '10% de descuento']],
     notes: ['Para reservar la fecha se paga el 50%; el resto el día del evento.', 'Coberturas dentro de Milagro; fuera de la ciudad se suma la movilización.', 'Videos entregados en alta calidad por Google Drive.'],
+  },
+  {
+    id: 'bodas', tab: 'Bodas',
+    title: 'Fotografía y video de bodas',
+    sub: 'La ceremonia en la iglesia y la recepción, contadas en fotos y video.',
+    plans: [
+      { name: 'Ceremonia en la iglesia', desc: 'Cobertura principal del momento más importante.', price: '$100', unit: 'hasta 2 horas',
+        items: ['Llegada, entrada de la novia, ceremonia, votos, anillos y salida', 'Fotos con familiares, padrinos y de pareja al terminar', '100 fotos o más editadas en alta resolución', 'Video resumen de la ceremonia (1 a 3 min) con música'] },
+      { name: 'Boda completa', desc: 'Iglesia + recepción, con un ahorro de $30.', price: '$180', unit: 'iglesia + recepción', featured: true,
+        items: ['Todo lo de Ceremonia y Recepción', 'Hasta 6 horas de cobertura en total', '250 fotos o más editadas en alta resolución', 'Video resumen de la ceremonia y de la recepción', 'Ahorras $30 frente a contratar por separado'] },
+      { name: 'Recepción', desc: 'Cobertura de la fiesta.', price: '$110', unit: 'hasta 4 horas',
+        items: ['Entrada de los novios, brindis, primer baile y torta', 'Momentos con invitados, decoración y detalles del lugar', '150 fotos o más editadas en alta resolución', 'Video resumen de la recepción (2 a 4 min) con música'] },
+    ],
+    extrasTitle: 'Adicionales opcionales',
+    extras: [['Hora adicional de cobertura', '$25'], ['Reel vertical para redes (30 a 60 s)', '$20'], ['Sesión de fotos pre-boda (1 hora)', '$40'], ['Video completo de la ceremonia, sin cortes', '$30']],
+    notes: ['Reserva de la fecha con el 50% de anticipo; el saldo se cancela el día del evento.', 'Entrega de fotos en 10 a 15 días y de videos en 20 a 30 días, por Google Drive.', 'Precios para eventos en Milagro; fuera de la ciudad se suma la movilización.', 'No incluye fotos impresas ni álbum físico (se pueden cotizar aparte).', 'Precios válidos por 30 días.'],
   },
   {
     id: 'iglesias', tab: 'Para iglesias',
@@ -181,11 +197,13 @@ const ELOHIM_PRECIOS = {
         <div class="ep-row ep-th" role="row"><span>Producto</span><span>En stock<small>diseños Elohim</small></span><span>Personalizada<small>tu diseño o versículo</small></span></div>
         ${ELOHIM_PRECIOS.rows.map(([n, d, a, b]) => `
           <div class="ep-row" role="row"><span><b>${esc(n)}</b><small>${esc(d)}</small></span><span class="ep-a">${esc(a)}</span><span class="ep-b">${esc(b)}</span></div>`).join('')}
-      </div>
+      </div>`;
+    const extra = document.getElementById('elohimExtra') || el;
+    extra.insertAdjacentHTML('beforeend', `
       <div class="custom-plan">
         <div><span class="kicker">Pedidos especiales</span><h4>¿Pedido para tu iglesia o grupo? Hablemos.</h4><p>Campamentos, congresos, ministerios o pedidos al por mayor: precio especial.</p></div>
         <a class="pill pill-grad" target="_blank" rel="noopener" href="${wa('Hola, quiero cotizar un pedido especial de ELOHIM para mi iglesia o grupo.')}">A convenir · Escríbeme</a>
       </div>
-      <ul class="ep-notes">${ELOHIM_PRECIOS.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>`;
+      <ul class="ep-notes">${ELOHIM_PRECIOS.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>`);
   }
 })();

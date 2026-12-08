@@ -29,7 +29,7 @@ button { font: inherit; cursor: pointer; }
 ::selection { background: var(--red); color: #fff; }
 
 /* tipografía display: ancha y pesada */
-.title-xl, .title-lg, .hero-title, .footer-name, .card-head b, .card-head h3,
+.title-xl, .title-lg, .hero-title, .footer-name, .proj-meta b, .proj-meta h3,
 .service h3, .steps b, .church-list b, .brand-overlay h3, .stats b, .logo {
   font-family: var(--display); font-stretch: 125%; font-weight: 900; letter-spacing: -.01em;
   text-transform: uppercase;
@@ -181,19 +181,27 @@ button { font: inherit; cursor: pointer; }
 
 /* ---------- PROYECTOS: tarjetas apiladas ---------- */
 .projects .title-xl { margin-bottom: 60px; }
-.stack { display: flex; flex-direction: column; gap: 40px; padding-bottom: 40px; }
-.card {
-  position: sticky; top: calc(84px + var(--i) * 26px);
-  background: #0b0b0b; border: 1px solid rgba(255,255,255,.18); border-radius: 30px; padding: 18px;
-  box-shadow: 0 -20px 50px -10px rgba(0,0,0,.9);
-}
-.card-head { display: flex; align-items: center; gap: 18px; padding: 4px 8px 18px; }
-.card-head b { font-size: clamp(30px, 3.6vw, 50px); line-height: 1; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.card-head h3 { font-size: clamp(16px, 1.7vw, 22px); line-height: 1.05; }
-.card-head p { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
-.card-head .pill { margin-left: auto; }
-.card-body { display: grid; grid-template-columns: 1.7fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; height: min(62vh, 560px); }
-.card-body .big { grid-row: span 2; }
+.proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.proj { display: flex; flex-direction: column; gap: 14px; background: #0b0b0b; border: 1px solid var(--line); border-radius: 24px; padding: 12px; transition: border-color .3s; }
+.proj:hover { border-color: rgba(255,255,255,.3); }
+.proj-cover { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; background: #111; }
+.proj-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .9s var(--ease); }
+.proj:hover .proj-cover img { transform: scale(1.05); }
+.proj-meta { display: flex; gap: 12px; align-items: flex-start; padding: 0 4px; }
+.proj-meta b { font-size: 26px; line-height: 1; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.proj-meta h3 { font-size: 16px; line-height: 1.1; }
+.proj-meta p { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-top: 5px; }
+.proj-thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.proj-thumbs figure { position: relative; margin: 0; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #111; }
+.proj-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+.proj-thumbs .mobile img { object-position: top; }
+.proj-thumbs .product { background: #fff; }
+.proj-thumbs .product img { object-fit: contain; padding: 4px; }
+.proj-thumbs figcaption { position: absolute; left: 8px; bottom: 8px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+  color: #fff; padding: 4px 9px; border-radius: 100px; background: rgba(0,0,0,.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.proj-link { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: 100px;
+  border: 1px solid var(--line); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; transition: background .3s, border-color .3s; }
+.proj-link:hover { background: var(--grad); border-color: transparent; }
 
 /* recuadros de imagen (placeholder hasta que pongas tu foto) */
 .ph { position: relative; border-radius: 20px; overflow: hidden; min-height: 120px; }
@@ -240,7 +248,7 @@ button { font: inherit; cursor: pointer; }
 .church-list b { display: block; font-size: 16px; margin-bottom: 4px; }
 .church-list span { font-size: 13px; color: var(--muted); line-height: 1.45; display: block; }
 .quote { border-radius: 30px; padding: clamp(30px, 4vw, 50px); display: flex; flex-direction: column; justify-content: flex-end; min-height: 320px;
-  background: linear-gradient(180deg, rgba(255,42,26,.35), rgba(120,6,0,.92) 75%), url("../assets/galilea/comunidad-42.jpg") center/cover; }
+  background: linear-gradient(180deg, rgba(255,42,26,.35), rgba(120,6,0,.92) 75%), url("../assets/galilea/comunidad-38.jpg") 62% center/cover; }
 .quote p { font-size: clamp(22px, 2.3vw, 32px); font-weight: 600; line-height: 1.2; margin-bottom: 18px; }
 .quote cite { font-style: normal; font-size: 12px; text-transform: uppercase; letter-spacing: .2em; opacity: .85; }
 
@@ -306,12 +314,14 @@ a.c-row:hover { padding-left: 10px; color: var(--red); }
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 1100px) {
+  .proj-grid { grid-template-columns: repeat(2, 1fr); }
   .services-grid { grid-template-columns: repeat(2, 1fr); }
   .church-inner { grid-template-columns: 1fr; }
   .steps li { grid-template-columns: 110px 1fr; }
   .steps p { grid-column: 2; }
 }
 @media (max-width: 860px) {
+  .proj-grid { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
   .nav-cta { display: none; }
   .nav-links { position: fixed; inset: 0; background: rgba(5,5,5,.97); flex-direction: column; justify-content: center; align-items: center;
     font-size: 22px; gap: 26px; opacity: 0; pointer-events: none; transition: opacity .35s; }
@@ -325,11 +335,6 @@ a.c-row:hover { padding-left: 10px; color: var(--red); }
   .hero-bottom .pill { justify-self: center; }
   .o1 { width: 70px; height: 70px; left: 4%; top: 38%; } .r1 { display: none; } .o3 { width: 54px; height: 54px; }
   .services-grid, .testi-grid, .brand-grid, .contact-grid { grid-template-columns: 1fr; }
-  .card { top: calc(70px + var(--i) * 16px); padding: 12px; border-radius: 22px; }
-  .card-head { flex-wrap: wrap; gap: 12px; }
-  .card-head .pill { margin-left: 0; }
-  .card-body { height: 56vh; grid-template-columns: 1fr 1fr; grid-template-rows: 1.6fr 1fr; }
-  .card-body .big { grid-row: auto; grid-column: span 2; }
   .church-list { grid-template-columns: 1fr 1fr; }
   .brand-hero { min-height: 420px; }
   .brand-items { grid-template-rows: none; }
@@ -387,9 +392,12 @@ html { overflow-x: clip; }
 .oring-in .ico i { animation-duration: 26s; animation-direction: normal; }
 .core {
   position: absolute; inset: 37%; border-radius: 50%; display: grid; place-content: center; text-align: center;
-  background: radial-gradient(circle at 32% 28%, #fff 0 4%, #ffb3a8 12%, var(--red) 40%, #8a0a02 78%, #2a0200);
-  box-shadow: inset -8px -10px 22px rgba(0,0,0,.45), 0 20px 50px -10px rgba(255,42,26,.7);
+  background: radial-gradient(circle at 32% 28%, #3a3a40 0 6%, #1a1a1e 30%, #0b0b0d 70%, #000);
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: inset -8px -10px 22px rgba(0,0,0,.6), 0 20px 50px -10px rgba(255,42,26,.7);
 }
+.core:has(img) { place-content: normal; place-items: center; }
+.core img { width: 58%; aspect-ratio: 1; height: auto; filter: drop-shadow(0 4px 10px rgba(255,45,120,.35)); }
 .core b { font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 30px; line-height: 1; }
 .core small { font-size: 10px; text-transform: uppercase; letter-spacing: .2em; font-weight: 700; }
 .app-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
@@ -430,7 +438,7 @@ html { overflow-x: clip; }
 .tc { font-size: 14px; color: #fff; }
 .bat { color: #2ee66b; letter-spacing: 0; }
 .center-head { text-align: center; margin: 16px 0 34px; }
-.gear { display: grid; grid-template-columns: repeat(9, 1fr); gap: 12px; }
+.gear { display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; }
 .g-item { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 22px 8px; border-radius: 20px;
   background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07); transition: transform .35s var(--ease), background .35s, border-color .35s; }
 .g-item svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; color: var(--red); transition: color .3s; }
@@ -440,7 +448,7 @@ html { overflow-x: clip; }
 
 @media (max-width: 1100px) {
   .tile-adobe, .tile-web { grid-column: span 12; }
-  .gear { grid-template-columns: repeat(5, 1fr); }
+  .gear { grid-template-columns: repeat(4, 1fr); }
 }
 @media (max-width: 860px) {
   .adobe-wrap { grid-template-columns: 1fr; justify-items: center; }
@@ -448,7 +456,7 @@ html { overflow-x: clip; }
   .oring-out { --r: 140px; } .oring-in { inset: 58px; --r: 82px; }
   .ico { width: 48px; height: 48px; margin: -24px 0 0 -24px; } .ico i { font-size: 17px; border-radius: 13px; }
   .app-list { width: 100%; }
-  .gear { grid-template-columns: repeat(3, 1fr); }
+  .gear { grid-template-columns: repeat(2, 1fr); }
   .vf-top, .vf-bottom { left: 30px; right: 30px; font-size: 10px; }
   .vf { padding: 64px 18px; }
 }
@@ -458,7 +466,7 @@ html { overflow-x: clip; }
    ========================================================= */
 .ph { background: #111; }
 .ph.shot img { object-position: top center; }
-.ph .tag {
+.ph .tag, .proj-cover .tag {
   position: absolute; z-index: 3; left: 14px; bottom: 14px; font-family: var(--body); font-size: 11px; font-weight: 700;
   text-transform: uppercase; letter-spacing: .08em; color: #fff; padding: 6px 12px; border-radius: 100px;
   background: rgba(0,0,0,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.18);
@@ -490,22 +498,8 @@ a.ph:hover::after { opacity: 1; transform: none; }
 
 @media (max-width: 860px) {
   .ph.tall { grid-row: auto; grid-column: span 2; }
-  .card-body:has(.phones) { height: auto; grid-template-rows: 220px 360px; }
   .phones { padding-bottom: 50px; }
   .brand-overlay { background: linear-gradient(0deg, rgba(2,4,28,.95) 0 45%, transparent); justify-content: flex-end; }
-}
-
-/* marca: corrección de layout */
-.brand-grid { grid-template-columns: 1fr; }
-.brand-hero { min-height: 520px; }
-.brand-overlay .brand-logo { position: static; inset: auto; width: min(340px, 70%); height: auto; object-fit: contain; }
-.brand-items { grid-template-rows: none; grid-template-columns: repeat(3, 1fr); }
-.brand-items .ph.product { aspect-ratio: 4 / 5; min-height: 0; }
-.brand-items .ph.product img { padding: 0; object-fit: cover; }
-.brand-items .ph.product p { display: none; }
-@media (max-width: 860px) {
-  .brand-items { grid-template-columns: 1fr 1fr; }
-  .brand-items .ph.product:last-child { display: none; }
 }
 
 /* =========================================================
@@ -625,3 +619,50 @@ a.ph:hover::after { opacity: 1; transform: none; }
   border-radius: 50%; border: 2px solid rgba(255,255,255,.18); box-shadow: 0 0 40px rgba(255,42,26,.35);
 }
 @keyframes floatC { 50% { transform: translateX(-50%) translateY(-18px); } }
+
+/* =========================================================
+   MI MARCA — versión compacta
+   ========================================================= */
+.brand-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: stretch; }
+.brand-col { display: flex; flex-direction: column; gap: 12px; }
+.brand-col .brand-hero { flex: 1; min-height: 320px; border-radius: 26px; }
+.brand-col .brand-overlay { padding: 28px; }
+.brand-col .brand-logo { width: min(240px, 62%); margin: 2px 0 10px; }
+.brand-col .brand-claim { font-size: 14px; margin-bottom: 18px; }
+.brand-col .brand-items { grid-template-rows: none; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.brand-col .brand-items .ph.product { aspect-ratio: 1; min-height: 0; border-radius: 18px; }
+.brand-col .brand-items .ph.product img { padding: 0; object-fit: cover; }
+.brand-col .brand-items .ph.product p { font-size: 10px; left: 10px; bottom: 10px; }
+
+.brand-layout .elohim-precios { margin-top: 0; padding: 22px; border-radius: 26px; }
+.brand-layout .ep-head { margin-bottom: 16px; align-items: center; }
+.brand-layout .ep-head h3 { font-size: clamp(22px, 2.3vw, 32px); }
+.brand-layout .ep-head .pill { padding: 10px 18px; font-size: 11.5px; }
+.brand-layout .ep-row { grid-template-columns: 1fr 84px 104px; gap: 10px; padding: 10px 16px; }
+.brand-layout .ep-row b { font-size: 14px; }
+.brand-layout .ep-row small { font-size: 11.5px; }
+.brand-layout .ep-th { font-size: 10px; letter-spacing: .1em; }
+.brand-layout .ep-a, .brand-layout .ep-b { font-size: 18px; }
+
+.elohim-extra { margin-top: 16px; }
+.elohim-extra .custom-plan { margin-top: 0; }
+.elohim-extra .ep-notes { grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+
+@media (max-width: 1100px) {
+  .brand-layout { grid-template-columns: 1fr; }
+  .brand-col .brand-hero { min-height: 380px; }
+}
+@media (max-width: 860px) {
+  .brand-col .brand-hero { min-height: 340px; }
+  .brand-layout .ep-row { grid-template-columns: 1fr 72px 86px; padding: 10px 12px; }
+  .brand-layout .ep-a, .brand-layout .ep-b { font-size: 16px; }
+  .elohim-extra .ep-notes { grid-template-columns: 1fr; gap: 8px; }
+}
+
+/* Foto de portada: brillo rojo detrás para separar la camiseta negra del fondo */
+.hero-photo:not(.empty)::before {
+  content: ""; position: absolute; z-index: -1; inset: 14% 2% 0; border-radius: 50% 50% 0 0;
+  background: radial-gradient(ellipse at 50% 38%, rgba(255,42,26,.5), rgba(255,45,120,.18) 45%, transparent 72%);
+  filter: blur(28px);
+}
+.hero-photo img { filter: drop-shadow(0 0 1px rgba(255,255,255,.25)) drop-shadow(0 20px 40px rgba(0,0,0,.6)); }

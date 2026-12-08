@@ -40,21 +40,6 @@ const countIO = new IntersectionObserver(entries => {
 }, { threshold: 0.6 });
 document.querySelectorAll('[data-count]').forEach(c => countIO.observe(c));
 
-// Tarjetas de proyectos: se encogen un poco al quedar debajo de la siguiente
-const cards = [...document.querySelectorAll('.stack .card')];
-const shrink = () => {
-  cards.forEach((card, i) => {
-    const next = cards[i + 1];
-    if (!next) return;
-    const overlap = card.getBoundingClientRect().bottom - next.getBoundingClientRect().top;
-    const p = Math.max(0, Math.min(overlap / card.offsetHeight, 1));
-    card.style.transform = `scale(${1 - p * 0.06})`;
-    card.style.filter = `brightness(${1 - p * 0.45})`;
-  });
-};
-window.addEventListener('scroll', shrink, { passive: true });
-shrink();
-
 // Año del footer
 document.getElementById('year').textContent = new Date().getFullYear();
 
