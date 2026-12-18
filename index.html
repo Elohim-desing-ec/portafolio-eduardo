@@ -12,14 +12,17 @@
   <meta property="og:description" content="Páginas web, software, diseño gráfico, fotografía y video. Milagro, Ecuador." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#ecebe7" />
-  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/logo/favicon-192.png" />
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png" />
+  <meta property="og:image" content="assets/logo/favicon-512.png" />
+  <link rel="stylesheet" href="css/styles.css?v=8" />
 </head>
 <body>
 
   <!-- ================= BARRA SUPERIOR ================= -->
   <header class="top" id="top">
-    <a href="#inicio" class="mark" aria-label="Inicio">el<i>.</i></a>
+    <a href="#inicio" class="mark" aria-label="Eduardo Lara — inicio"><span class="logo-ico" aria-hidden="true"></span><span class="mark-txt mono">Eduardo Lara</span></a>
     <div class="top-pills">
       <button class="pill-dark" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="mb-label">Menú</span><i class="dot"></i></button>
       <a href="#contacto" class="pill-dark">Contacto <span class="arrow">→</span></a>
@@ -29,7 +32,7 @@
 
   <!-- ================= MENÚ PANTALLA COMPLETA ================= -->
   <div class="menu" id="menu" aria-hidden="true">
-    <div class="menu-photo"><img src="assets/img/eduardo.png" alt="" /></div>
+    <div class="menu-photo"><img src="assets/img/eduardo-nuevo.png" alt="" /></div>
     <nav class="menu-links">
       <a href="#inicio"><small>00</small>Inicio</a>
       <a href="#sobre-mi"><small>01</small>Sobre mí</a>
@@ -45,7 +48,7 @@
   <!-- ================= HERO (zoom al texto al hacer scroll) ================= -->
   <section class="hero" id="inicio">
     <div class="hero-stick">
-      <img class="hero-photo" src="assets/img/eduardo.png" alt="Eduardo Lara" />
+      <img class="hero-photo" src="assets/img/eduardo-nuevo.png" alt="Eduardo Lara" />
       <h1 class="hero-name" id="heroName" aria-label="Eduardo Lara">eduardo<span class="zoom-target">l</span>ara</h1>
       <p class="hero-role mono">Diseñador · Dev<br />Filmmaker</p>
       <a href="#trabajos" class="hero-works mono"><span class="grid-ico" aria-hidden="true"></span>Trabajos</a>
@@ -268,14 +271,14 @@
   <!-- ================= FOOTER ================= -->
   <footer class="footer">
     <div class="footer-bar mono">
-      <span>© <span id="year"></span> Eduardo Lara</span>
+      <span class="foot-brand"><span class="logo-ico" aria-hidden="true"></span>© <span id="year"></span> Eduardo Lara</span>
       <nav><a href="#sobre-mi">Sobre mí</a><a href="#trabajos">Trabajos</a><a href="#servicios">Servicios</a><a href="#precios">Precios</a></nav>
       <a href="#inicio">Volver arriba ↑</a>
     </div>
     <p class="footer-name" aria-hidden="true">eduardolara</p>
   </footer>
 
-  <script src="js/precios.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/precios.js?v=8"></script>
+  <script src="js/main.js?v=8"></script>
 </body>
 </html>

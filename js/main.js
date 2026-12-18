@@ -66,7 +66,7 @@ const renderHero = () => {
     manifesto.style.transform = reduceMotion ? 'none' : `translate3d(0,${((1 - m) * 40).toFixed(1)}px,0)`;
   }
   // barra superior en claro cuando pasa sobre zonas negras
-  const overDark = (r.bottom > 40 && p > 0.22) || [...darkZones].some(z => { const b = z.getBoundingClientRect(); return b.top < 40 && b.bottom > 40; });
+  const overDark = (r.bottom > 40 && p > 0.4) || [...darkZones].some(z => { const b = z.getBoundingClientRect(); return b.top < 40 && b.bottom > 40; });
   if (topBar.classList.contains('on-dark') !== overDark) topBar.classList.toggle('on-dark', overDark);
 };
 const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(renderHero); } };
@@ -88,7 +88,7 @@ const io = new IntersectionObserver(entries => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   });
 }, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+document.querySelectorAll('.reveal, .work').forEach(el => io.observe(el));
 
 /* ---------- Contadores tipo odómetro ---------- */
 document.querySelectorAll('[data-odo]').forEach(el => {
