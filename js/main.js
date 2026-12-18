@@ -138,8 +138,8 @@ document.getElementById('year').textContent = new Date().getFullYear();
 /* ---------- Galería de bodas: visor a pantalla completa ---------- */
 (() => {
   const lb = document.getElementById('lightbox');
-  const items = [...document.querySelectorAll('.g-item')];
-  if (!lb || !items.length) return;
+  if (!lb || !document.querySelector('.g-item')) return;
+  let items = [];  // fotos de la galería que se abrió
   const img = document.getElementById('lbImg');
   const count = document.getElementById('lbCount');
   let i = 0, lastFocus = null, touchX = null;
@@ -169,7 +169,10 @@ document.getElementById('year').textContent = new Date().getFullYear();
     if (lastFocus) lastFocus.focus();
   };
 
-  items.forEach((b, n) => b.addEventListener('click', () => open(n)));
+  document.querySelectorAll('.g-grid').forEach(grid => {
+    const group = [...grid.querySelectorAll('.g-item')];
+    group.forEach((b, n) => b.addEventListener('click', () => { items = group; open(n); }));
+  });
   lb.querySelector('.lb-close').addEventListener('click', close);
   lb.querySelector('.lb-prev').addEventListener('click', () => show(i - 1));
   lb.querySelector('.lb-next').addEventListener('click', () => show(i + 1));

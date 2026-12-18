@@ -327,6 +327,19 @@ section { position: relative; }
   .lb-prev { left: 8px; } .lb-next { right: 8px; }
 }
 @media (min-width: 761px) and (max-width: 1100px) { .g-grid { columns: 3; } }
+.church-gallery, .brand-gallery { grid-column: 1 / -1; margin-top: clamp(30px, 5vw, 70px); }
+.brand-gallery { margin: 0 0 60px; }
+.church-gallery .sec-bar { border-color: var(--line-light); color: var(--gray-2); }
+.church .g-item { background: #1c1c1b; }
+.church .g-item:focus-visible { outline-color: var(--bone); }
+.g-grid.g-five { columns: auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(10px, 1.2vw, 18px); }
+.g-five .g-item { margin: 0; height: clamp(220px, 24vw, 380px); }
+.g-five .g-item img { height: 100%; object-fit: cover; }
+@media (max-width: 760px) {
+  .g-grid.g-five { grid-template-columns: 1fr 1fr; }
+  .g-five .g-item { height: 56vw; }
+  .g-five .g-item:last-child { grid-column: 1 / -1; }
+}
 
 /* ================= SERVICIOS ================= */
 .services { padding: clamp(60px, 8vw, 120px) var(--pad) clamp(80px, 10vw, 160px); }
