@@ -134,3 +134,57 @@ document.querySelectorAll('[data-goto-tab]').forEach(a => a.addEventListener('cl
 
 /* ---------- Año del footer ---------- */
 document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---------- Galería de bodas: visor a pantalla completa ---------- */
+(() => {
+  const lb = document.getElementById('lightbox');
+  const items = [...document.querySelectorAll('.g-item')];
+  if (!lb || !items.length) return;
+  const img = document.getElementById('lbImg');
+  const count = document.getElementById('lbCount');
+  let i = 0, lastFocus = null, touchX = null;
+
+  const show = n => {
+    i = (n + items.length) % items.length;
+    const src = items[i].querySelector('img');
+    img.classList.add('loading');
+    img.onload = () => img.classList.remove('loading');
+    img.src = src.src; img.alt = src.alt;
+    count.textContent = `${String(i + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+    // precarga la siguiente
+    new Image().src = items[(i + 1) % items.length].querySelector('img').src;
+  };
+  const open = n => {
+    lastFocus = document.activeElement;
+    show(n);
+    lb.hidden = false;
+    requestAnimationFrame(() => lb.classList.add('open'));
+    document.body.style.overflow = 'hidden';
+    lb.querySelector('.lb-close').focus();
+  };
+  const close = () => {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(() => { lb.hidden = true; }, 300);
+    if (lastFocus) lastFocus.focus();
+  };
+
+  items.forEach((b, n) => b.addEventListener('click', () => open(n)));
+  lb.querySelector('.lb-close').addEventListener('click', close);
+  lb.querySelector('.lb-prev').addEventListener('click', () => show(i - 1));
+  lb.querySelector('.lb-next').addEventListener('click', () => show(i + 1));
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-fig')) close(); });
+  document.addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowRight') show(i + 1);
+    if (e.key === 'ArrowLeft') show(i - 1);
+  });
+  lb.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) show(dx < 0 ? i + 1 : i - 1);
+    touchX = null;
+  });
+})();
