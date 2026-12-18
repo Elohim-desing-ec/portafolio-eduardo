@@ -35,7 +35,7 @@ const target = heroName.querySelector('.zoom-target');
 
 // el zoom apunta al trazo de la "l" para que la pantalla se vuelva negra
 const setOrigin = () => {
-  heroName.style.transform = 'none';
+  heroName.style.transform = '';
   const n = heroName.getBoundingClientRect();
   const t = target.getBoundingClientRect();
   const x = t.left + t.width * 0.5 - n.left;
@@ -47,6 +47,7 @@ const topBar = document.getElementById('top');
 const darkZones = document.querySelectorAll('.church, .footer');
 let ticking = false;
 let lastP = -1;
+let idleT = 0;
 const isMobile = () => window.innerWidth <= 960 || (window.innerWidth <= 1100 && window.innerHeight > window.innerWidth);
 const renderHero = () => {
   ticking = false;
@@ -55,16 +56,32 @@ const renderHero = () => {
   const heroVisible = r.bottom > 0;
   if (heroVisible && p !== lastP) {
     lastP = p;
+    const mobile = isMobile();
     if (!reduceMotion) {
-      // zoom limitado (máx. 14x): un zoom mayor crea capas gigantes que hacen parpadear la pantalla
-      const z = clamp(p / 0.5);
-      heroName.style.transform = `translate3d(0,0,0) scale(${(1 + Math.pow(z, 2.2) * 13).toFixed(3)})`;
-      heroPhoto.style.transform = `translate3d(${isMobile() ? -50 : -38}%,0,0) scale(${(1 + z * 0.12).toFixed(3)})`;
-      heroPhoto.style.opacity = (1 - clamp((z - 0.25) / 0.4)).toFixed(3);
+      const z = clamp(p / 0.45);
+      if (p === 0) {
+        // arriba del todo: sin transformaciones, para que el navegador vuelva a dibujar todo nítido
+        heroName.style.transform = '';
+        heroName.style.opacity = '';
+      } else if (mobile) {
+        // celular: el nombre sube y se desvanece (sin zoom gigante, que en celular va lento)
+        heroName.style.transform = `translate3d(0,${(-z * 70).toFixed(1)}px,0) scale(${(1 + z * 0.08).toFixed(3)})`;
+        heroName.style.opacity = (1 - clamp((z - 0.35) / 0.5)).toFixed(3);
+      } else {
+        // computadora: zoom dentro de la "l", máx. 4x (más grande crea capas que la tarjeta gráfica no alcanza a dibujar)
+        heroName.style.transform = `scale(${(1 + z * z * 3).toFixed(3)})`;
+        heroName.style.opacity = '';
+      }
+      heroPhoto.style.transform = `translate3d(${mobile ? -50 : -38}%,0,0) scale(${(1 + z * (mobile ? 0.06 : 0.1)).toFixed(3)})`;
+      heroPhoto.style.opacity = (1 - clamp((z - 0.25) / 0.45)).toFixed(3);
       if (heroFog) heroFog.style.opacity = (1 - clamp(z / 0.3)).toFixed(3);
+      // capas aceleradas solo mientras se mueve; al detenerse se quitan y todo se redibuja nítido
+      hero.classList.add('moving');
+      clearTimeout(idleT);
+      idleT = setTimeout(() => hero.classList.remove('moving'), 220);
     }
-    heroBlack.style.opacity = clamp((p - 0.3) / 0.2).toFixed(3);
-    const m = clamp((p - 0.52) / 0.2);
+    heroBlack.style.opacity = clamp((p - 0.2) / 0.22).toFixed(3);
+    const m = clamp((p - 0.46) / 0.2);
     manifesto.style.opacity = m.toFixed(3);
     manifesto.style.transform = reduceMotion ? 'none' : `translate3d(0,${((1 - m) * 40).toFixed(1)}px,0)`;
   }

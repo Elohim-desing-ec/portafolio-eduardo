@@ -27,10 +27,22 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/logo/favicon-192.png" />
   <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png" />
+  <link rel="preload" as="image" href="assets/logo/logo.png" crossorigin="anonymous" />
   <link rel="preload" as="image" href="assets/img/eduardo-nuevo.avif" type="image/avif" fetchpriority="high" />
-  <link rel="stylesheet" href="css/styles.css?v=14" />
+  <link rel="stylesheet" href="css/styles.css?v=15" />
 </head>
 <body>
+
+  <!-- ================= INTRO: logo girando ================= -->
+  <div class="intro" id="intro" aria-hidden="true"><span class="intro-logo"></span></div>
+  <script>
+    // bloquea el scroll mientras dura la intro (si algo falla, la intro igual se oculta sola con CSS)
+    document.documentElement.classList.add('intro-on');
+    setTimeout(function () {
+      document.documentElement.classList.remove('intro-on');
+      var i = document.getElementById('intro'); if (i) i.remove();
+    }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 700 : 2700);
+  </script>
 
   <!-- ================= BARRA SUPERIOR ================= -->
   <header class="top" id="top">
@@ -405,7 +417,7 @@
     <span class="mono">Escríbeme</span>
   </a>
 
-  <script src="js/precios.js?v=14"></script>
-  <script src="js/main.js?v=14"></script>
+  <script src="js/precios.js?v=15"></script>
+  <script src="js/main.js?v=15"></script>
 </body>
 </html>
