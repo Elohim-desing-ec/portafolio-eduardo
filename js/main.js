@@ -1,55 +1,134 @@
-// Nav: fondo al hacer scroll
-const nav = document.getElementById('nav');
-const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+/* ---------- Menú pantalla completa ---------- */
+const menu = document.getElementById('menu');
+const menuBtn = document.getElementById('menuBtn');
+const menuLabel = menuBtn.querySelector('.mb-label');
+const setMenu = open => {
+  menu.classList.toggle('open', open);
+  menu.setAttribute('aria-hidden', !open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuLabel.textContent = open ? 'Cerrar' : 'Menú';
+  document.body.style.overflow = open ? 'hidden' : '';
+};
+menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* ---------- Reloj de Milagro (Ecuador) ---------- */
+const clock = document.getElementById('clock');
+const fmt = new Intl.DateTimeFormat('es-EC', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Guayaquil' });
+const tickClock = () => { clock.textContent = fmt.format(new Date()); };
+tickClock();
+setInterval(tickClock, 15000);
+
+/* ---------- Hero: zoom dentro del nombre al hacer scroll ---------- */
+const hero = document.querySelector('.hero');
+const heroName = document.getElementById('heroName');
+const heroPhoto = document.querySelector('.hero-photo');
+const heroBlack = document.getElementById('heroBlack');
+const manifesto = document.getElementById('manifesto');
+const target = heroName.querySelector('.zoom-target');
+
+// el zoom apunta al trazo de la "l" para que la pantalla se vuelva negra
+const setOrigin = () => {
+  heroName.style.transform = 'none';
+  const n = heroName.getBoundingClientRect();
+  const t = target.getBoundingClientRect();
+  const x = t.left + t.width * 0.5 - n.left;
+  const y = t.top + t.height * 0.55 - n.top;
+  heroName.style.transformOrigin = `${x}px ${y}px`;
+};
+
+const topBar = document.getElementById('top');
+const darkZones = document.querySelectorAll('.church, .footer');
+let ticking = false;
+let lastP = -1;
+const isMobile = () => window.innerWidth <= 960 || (window.innerWidth <= 1100 && window.innerHeight > window.innerWidth);
+const renderHero = () => {
+  ticking = false;
+  const r = hero.getBoundingClientRect();
+  const p = clamp(-r.top / (r.height - window.innerHeight));
+  const heroVisible = r.bottom > 0;
+  if (heroVisible && p !== lastP) {
+    lastP = p;
+    if (!reduceMotion) {
+      // zoom limitado (máx. 14x): un zoom mayor crea capas gigantes que hacen parpadear la pantalla
+      const z = clamp(p / 0.5);
+      heroName.style.transform = `translate3d(0,0,0) scale(${(1 + Math.pow(z, 2.2) * 13).toFixed(3)})`;
+      heroPhoto.style.transform = `translate3d(${isMobile() ? -50 : -38}%,0,0) scale(${(1 + z * 0.12).toFixed(3)})`;
+      heroPhoto.style.opacity = (1 - clamp((z - 0.25) / 0.4)).toFixed(3);
+    }
+    heroBlack.style.opacity = clamp((p - 0.3) / 0.2).toFixed(3);
+    const m = clamp((p - 0.52) / 0.2);
+    manifesto.style.opacity = m.toFixed(3);
+    manifesto.style.transform = reduceMotion ? 'none' : `translate3d(0,${((1 - m) * 40).toFixed(1)}px,0)`;
+  }
+  // barra superior en claro cuando pasa sobre zonas negras
+  const overDark = (r.bottom > 40 && p > 0.22) || [...darkZones].some(z => { const b = z.getBoundingClientRect(); return b.top < 40 && b.bottom > 40; });
+  if (topBar.classList.contains('on-dark') !== overDark) topBar.classList.toggle('on-dark', overDark);
+};
+const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(renderHero); } };
 window.addEventListener('scroll', onScroll, { passive: true });
-onScroll();
-
-// Menú móvil
-const burger = document.getElementById('burger');
-const navLinks = document.getElementById('navLinks');
-burger.addEventListener('click', () => {
-  burger.classList.toggle('open');
-  navLinks.classList.toggle('open');
+// en celular la barra del navegador cambia el alto al hacer scroll: solo recalculamos si cambia el ancho
+let lastW = window.innerWidth;
+window.addEventListener('resize', () => {
+  if (window.innerWidth === lastW) return;
+  lastW = window.innerWidth;
+  setOrigin(); lastP = -1; renderHero();
 });
-navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  burger.classList.remove('open');
-  navLinks.classList.remove('open');
-}));
+document.fonts.ready.then(() => { setOrigin(); lastP = -1; renderHero(); });
+setOrigin();
+renderHero();
 
-// Animación al aparecer
+/* ---------- Aparición al hacer scroll ---------- */
 const io = new IntersectionObserver(entries => {
   entries.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   });
-}, { threshold: 0.15 });
+}, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-// Contadores
-const countIO = new IntersectionObserver(entries => {
+/* ---------- Contadores tipo odómetro ---------- */
+document.querySelectorAll('[data-odo]').forEach(el => {
+  const digits = String(el.dataset.odo).split('');
+  el.textContent = '';
+  el.setAttribute('aria-label', el.dataset.odo + (el.dataset.suffix || ''));
+  digits.forEach((d, i) => {
+    const col = document.createElement('span');
+    col.className = 'odo-col';
+    col.setAttribute('aria-hidden', 'true');
+    const strip = document.createElement('span');
+    strip.className = 'odo-strip';
+    // dos vueltas de 0–9 para que ruede más
+    for (let k = 0; k < 20; k++) strip.insertAdjacentHTML('beforeend', `<span>${k % 10}</span>`);
+    strip.dataset.to = 10 + Number(d);
+    strip.style.transitionDelay = `${i * 0.12}s`;
+    col.appendChild(strip);
+    el.appendChild(col);
+  });
+  if (el.dataset.suffix) {
+    const s = document.createElement('span');
+    s.textContent = el.dataset.suffix;
+    s.setAttribute('aria-hidden', 'true');
+    el.appendChild(s);
+  }
+});
+const odoIO = new IntersectionObserver(entries => {
   entries.forEach(e => {
     if (!e.isIntersecting) return;
-    const el = e.target, end = +el.dataset.count, start = performance.now();
-    const tick = now => {
-      const p = Math.min((now - start) / 1600, 1);
-      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-    countIO.unobserve(el);
+    e.target.querySelectorAll('.odo-strip').forEach(s => { s.style.transform = `translateY(-${s.dataset.to}em)`; });
+    odoIO.unobserve(e.target);
   });
-}, { threshold: 0.6 });
-document.querySelectorAll('[data-count]').forEach(c => countIO.observe(c));
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-odo]').forEach(el => odoIO.observe(el));
 
-// Año del footer
+/* ---------- Enlaces "Ver tarifas" abren la pestaña de precios correcta ---------- */
+document.querySelectorAll('[data-goto-tab]').forEach(a => a.addEventListener('click', () => {
+  const btn = document.querySelector(`#priceTabs button[data-tab="${a.dataset.gotoTab}"]`);
+  if (btn) btn.click();
+}));
+
+/* ---------- Año del footer ---------- */
 document.getElementById('year').textContent = new Date().getFullYear();
-
-// Timecode del visor de cámara
-const tc = document.getElementById('timecode');
-if (tc) {
-  const t0 = performance.now();
-  const pad = n => String(n).padStart(2, '0');
-  setInterval(() => {
-    const s = (performance.now() - t0) / 1000;
-    tc.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(Math.floor(s) % 60)}:${pad(Math.floor((s % 1) * 24))}`;
-  }, 1000 / 24);
-}

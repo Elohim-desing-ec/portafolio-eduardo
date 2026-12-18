@@ -4,378 +4,275 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eduardo Lara — Diseño, Desarrollo Web & Producción Audiovisual</title>
-  <meta name="description" content="Portafolio de Eduardo Lara: desarrollo web, producción audiovisual, diseño gráfico, identidad visual, cobertura de eventos y media para iglesias." />
+  <meta name="description" content="Portafolio de Eduardo Lara: desarrollo web, producción audiovisual, diseño gráfico, identidad visual, cobertura de eventos y media para iglesias. Milagro, Ecuador." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <meta property="og:title" content="Eduardo Lara — Diseño, Desarrollo Web & Producción Audiovisual" />
   <meta property="og:description" content="Páginas web, software, diseño gráfico, fotografía y video. Milagro, Ecuador." />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#050505" />
+  <meta name="theme-color" content="#ecebe7" />
   <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
 
-  <!-- ================= NAV ================= -->
-  <header class="nav" id="nav">
-    <a href="#inicio" class="logo"><img src="assets/logo/simbolo.svg" alt="" width="30" height="30" /><span>EDUARDO LARA<i>●</i></span></a>
-    <nav class="nav-links" id="navLinks">
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#servicios">Servicios</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#iglesia">Iglesia</a>
-      <a href="#marca">Mi marca</a>
-      <a href="#precios">Precios</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-    <a href="#contacto" class="pill pill-grad nav-cta">Contáctame</a>
-    <button class="burger" id="burger" aria-label="Abrir menú"><span></span><span></span></button>
+  <!-- ================= BARRA SUPERIOR ================= -->
+  <header class="top" id="top">
+    <a href="#inicio" class="mark" aria-label="Inicio">el<i>.</i></a>
+    <div class="top-pills">
+      <button class="pill-dark" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="mb-label">Menú</span><i class="dot"></i></button>
+      <a href="#contacto" class="pill-dark">Contacto <span class="arrow">→</span></a>
+    </div>
+    <div class="top-right mono"><span>Milagro, EC</span><span id="clock">--:--</span></div>
   </header>
 
-  <!-- ================= HERO ================= -->
+  <!-- ================= MENÚ PANTALLA COMPLETA ================= -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="menu-photo"><img src="assets/img/eduardo.png" alt="" /></div>
+    <nav class="menu-links">
+      <a href="#inicio"><small>00</small>Inicio</a>
+      <a href="#sobre-mi"><small>01</small>Sobre mí</a>
+      <a href="#trabajos"><small>02</small>Trabajos</a>
+      <a href="#servicios"><small>03</small>Servicios</a>
+      <a href="#resultados"><small>04</small>Resultados</a>
+      <a href="#precios"><small>05</small>Precios</a>
+      <a href="#contacto"><small>06</small>Contacto</a>
+    </nav>
+    <div class="menu-foot mono"><a href="mailto:eduardstudio2026@gmail.com">eduardstudio2026@gmail.com</a><a href="https://wa.me/593969897356" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+  </div>
+
+  <!-- ================= HERO (zoom al texto al hacer scroll) ================= -->
   <section class="hero" id="inicio">
-    <h1 class="hero-title">
-      <span class="line">HOLA, SOY</span>
-      <span class="line big">EDUARDO</span>
-    </h1>
+    <div class="hero-stick">
+      <img class="hero-photo" src="assets/img/eduardo.png" alt="Eduardo Lara" />
+      <h1 class="hero-name" id="heroName" aria-label="Eduardo Lara">eduardo<span class="zoom-target">l</span>ara</h1>
+      <p class="hero-role mono">Diseñador · Dev<br />Filmmaker</p>
+      <a href="#trabajos" class="hero-works mono"><span class="grid-ico" aria-hidden="true"></span>Trabajos</a>
+      <span class="hero-scroll mono">Scroll ↓</span>
 
-    <div class="hero-photo">
-      <img src="assets/img/eduardo.png" alt="Eduardo Lara" onerror="this.parentElement.classList.add('empty'); this.remove();" />
-      <div class="photo-hint">TU FOTO AQUÍ<small>assets/img/eduardo.png · PNG sin fondo</small></div>
-    </div>
-
-    <!-- figuras 3D decorativas -->
-    <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
-    <span class="ring r1"></span>
-
-    <div class="hero-bottom">
-      <div class="hero-left">
-      <p class="hero-desc">Diseñador, desarrollador web y productor audiovisual. Creo marcas, sitios y videos que comunican con intención.</p>
-      <ul class="stats">
-        <li><b><span data-count="5">0</span>+</b><small>Años</small></li>
-        <li><b><span data-count="120">0</span>+</b><small>Proyectos</small></li>
-        <li><b><span data-count="60">0</span>+</b><small>Eventos</small></li>
-      </ul>
+      <div class="hero-black" id="heroBlack">
+        <p class="manifesto" id="manifesto">
+          <b>no solo diseño:</b><br />
+          creo <em>historias</em> que conectan con tu público y hacen que tu marca <em>crezca.</em>
+        </p>
       </div>
-      <a href="#proyectos" class="pill pill-grad">Ver mi trabajo ↓</a>
     </div>
   </section>
 
-  <!-- ================= MARQUEE ================= -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Desarrollo web</span><em>✦</em><span>Producción audiovisual</span><em>✦</em><span>Diseño gráfico</span><em>✦</em><span>Identidad visual</span><em>✦</em><span>Cobertura de eventos</span><em>✦</em><span>Media para iglesias</span><em>✦</em><span>Moda</span><em>✦</em>
-      <span>Desarrollo web</span><em>✦</em><span>Producción audiovisual</span><em>✦</em><span>Diseño gráfico</span><em>✦</em><span>Identidad visual</span><em>✦</em><span>Cobertura de eventos</span><em>✦</em><span>Media para iglesias</span><em>✦</em><span>Moda</span><em>✦</em>
-    </div>
-  </div>
-
   <!-- ================= SOBRE MÍ ================= -->
-  <section class="about section" id="sobre-mi">
-    <span class="orb o4"></span><span class="orb o5"></span><span class="cube"></span>
-    <h2 class="title-xl reveal">SOBRE MÍ</h2>
-    <p class="about-text reveal">Soy Eduardo Lara, un creativo multidisciplinario. Trabajo en todo el proceso: <b>estrategia, diseño, código, cámara y edición</b>. Así tu proyecto mantiene una misma voz visual en la web, en las redes y en la pantalla grande. Domino todo <b>Adobe Creative Cloud</b>, desarrollo sitios web y software a la medida, lidero la producción y el diseño de la <b>Iglesia Cuadrangular Galilea</b> y dirijo mi propia marca de ropa, <b>ELOHIM</b>.</p>
-    <a href="#contacto" class="pill pill-grad reveal">Hablemos ↗</a>
+  <section class="about" id="sobre-mi">
+    <div class="about-collage">
+      <figure class="ph a1 reveal"><img src="assets/galilea/comunidad-01.jpg" alt="Equipo de alabanza" loading="lazy" /><figcaption class="mono"><span>2025</span><span>Alabanza</span></figcaption></figure>
+      <figure class="ph a2 reveal"><img src="assets/galilea/comunidad-37.jpg" alt="Congregación en adoración" loading="lazy" /><figcaption class="mono"><span>Foto</span><span>Comunidad</span></figcaption></figure>
+      <figure class="ph a3 reveal"><img src="assets/marca/jesus-is-king-negro.jpg" alt="Camiseta ELOHIM" loading="lazy" /><figcaption class="mono"><span>Marca</span><span>Elohim</span></figcaption></figure>
+      <figure class="ph a4 reveal"><img src="assets/proyectos/web-drinka.jpg" alt="Sitio web DRINKA" loading="lazy" /><figcaption class="mono"><span>Web</span><span>Código</span></figcaption></figure>
+    </div>
+    <div class="about-text">
+      <span class="big-num reveal">'01</span>
+      <h2 class="stack reveal">Eduardo<sup>®</sup><br />Diseñador<br />Filmmaker<br />Milagro</h2>
+      <p class="mono-label reveal">● Sobre mí</p>
+      <p class="mono-text reveal">Soy un creativo multidisciplinario. Trabajo en todo el proceso: estrategia, diseño, código, cámara y edición. Así tu proyecto mantiene una misma voz visual en la web, en las redes y en la pantalla grande.</p>
+      <p class="mono-text reveal">Domino Adobe Creative Cloud, desarrollo sitios web y software a la medida, lidero la producción y el diseño de la Iglesia Cuadrangular Galilea y dirijo mi propia marca de ropa, ELOHIM.</p>
+      <a href="#contacto" class="mono-link reveal">Trabajemos juntos — escríbeme ↗</a>
+    </div>
+  </section>
+
+  <!-- ================= TRABAJOS ================= -->
+  <section class="works" id="trabajos">
+    <header class="sec-bar mono reveal"><span>Trabajos seleccionados</span><span>(06)</span></header>
+
+    <article class="work w1">
+      <a class="w-img main" href="https://iglesiacuadrangulargalilea.org/" target="_blank" rel="noopener"><img src="assets/proyectos/web-galilea.jpg" alt="Sitio web de Iglesia Cuadrangular Galilea" loading="lazy" /></a>
+      <figure class="w-img t1"><img src="assets/galilea/comunidad-37.jpg" alt="Congregación en adoración" loading="lazy" /></figure>
+      <figure class="w-img t2"><img src="assets/galilea/santa-cena.jpg" alt="Afiche Santa Cena" loading="lazy" /></figure>
+      <h3 class="w-title">Galilea</h3>
+      <div class="w-meta mono"><b>'01 — Desarrollo web</b><span>Sitio web · Fotografía · Diseño</span><a href="https://iglesiacuadrangulargalilea.org/" target="_blank" rel="noopener">Visitar sitio ↗</a></div>
+    </article>
+
+    <article class="work w2">
+      <a class="w-img main" href="https://elohim-desing-ec.github.io/drinka-web/" target="_blank" rel="noopener"><img src="assets/proyectos/web-drinka.jpg" alt="Sitio web de DRINKA" loading="lazy" /></a>
+      <figure class="w-img t1 tall"><img src="assets/proyectos/web-drinka-movil.jpg" alt="DRINKA en celular" loading="lazy" /></figure>
+      <figure class="w-img t2 tall"><img src="assets/proyectos/web-drinka-tarjeta.jpg" alt="Tarjeta digital Club DRINKA" loading="lazy" /></figure>
+      <h3 class="w-title">Drinka</h3>
+      <div class="w-meta mono"><b>'02 — Desarrollo web</b><span>Sitio web · Pedidos · Tarjeta digital</span><a href="https://elohim-desing-ec.github.io/drinka-web/" target="_blank" rel="noopener">Visitar sitio ↗</a></div>
+    </article>
+
+    <article class="work w3">
+      <a class="w-img main" href="https://elohim-desing-ec.github.io/elohim-webstore/index.html" target="_blank" rel="noopener"><img src="assets/proyectos/web-elohim.jpg" alt="Tienda online ELOHIM" loading="lazy" /></a>
+      <figure class="w-img t1 sq"><img src="assets/marca/jesus-is-king-negro.jpg" alt="Camiseta Jesus is King" loading="lazy" /></figure>
+      <figure class="w-img t2 sq"><img src="assets/marca/la-llama-negro.jpg" alt="Camiseta La llama no se va a apagar" loading="lazy" /></figure>
+      <h3 class="w-title">Elohim</h3>
+      <div class="w-meta mono"><b>'03 — E-commerce</b><span>Tienda online · Probador 3D · Mi marca</span><a href="https://elohim-desing-ec.github.io/elohim-webstore/index.html" target="_blank" rel="noopener">Visitar tienda ↗</a></div>
+    </article>
+
+    <article class="work w4">
+      <a class="w-img main" href="https://elohim-desing-ec.github.io/NEXORA-app/#/" target="_blank" rel="noopener"><img src="assets/proyectos/app-nexora-dash.jpg" alt="Dashboard de NEXORA" loading="lazy" style="object-position:center 60%" /></a>
+      <figure class="w-img t1"><img src="assets/proyectos/app-nexora.jpg" alt="Pantalla de inicio de NEXORA" loading="lazy" /></figure>
+      <figure class="w-img t2"><img src="assets/proyectos/app-nexora-2.jpg" alt="Página de NEXORA" loading="lazy" /></figure>
+      <h3 class="w-title">Nexora</h3>
+      <div class="w-meta mono"><b>'04 — Software</b><span>Software de gestión empresarial</span><a href="https://elohim-desing-ec.github.io/NEXORA-app/#/" target="_blank" rel="noopener">Ver software ↗</a></div>
+    </article>
+
+    <article class="work w5">
+      <figure class="w-img main"><img src="assets/galilea/v2-inicio-1.jpg" alt="Servicio en Iglesia Galilea" loading="lazy" /></figure>
+      <figure class="w-img t1"><img src="assets/galilea/comunidad-01.jpg" alt="Equipo de alabanza" loading="lazy" /></figure>
+      <figure class="w-img t2"><img src="assets/galilea/comunidad-36.jpg" alt="Programa navideño" loading="lazy" /></figure>
+      <h3 class="w-title">Cobertura</h3>
+      <div class="w-meta mono"><b>'05 — Foto & video</b><span>Servicios · Eventos · Evangelismo</span><a href="#precios" data-goto-tab="foto">Ver precios →</a></div>
+    </article>
+
+    <article class="work w6">
+      <figure class="w-img main"><img src="assets/galilea/viaje-misionero.jpg" alt="Afiche Viaje Misionero" loading="lazy" /></figure>
+      <figure class="w-img t1"><img src="assets/galilea/servicio-dominical.jpg" alt="Afiche Servicio Dominical" loading="lazy" /></figure>
+      <figure class="w-img t2"><img src="assets/galilea/evangelismo-1.jpg" alt="Evangelismo" loading="lazy" /></figure>
+      <h3 class="w-title">Campañas</h3>
+      <div class="w-meta mono"><b>'06 — Diseño para redes</b><span>Afiches · Anuncios · Campañas</span><a href="#precios" data-goto-tab="diseno">Ver precios →</a></div>
+    </article>
   </section>
 
   <!-- ================= SERVICIOS ================= -->
-  <section class="services section" id="servicios">
-    <div class="sec-head">
-      <h2 class="title-lg reveal">SERVICIOS</h2>
-      <p class="sec-sub reveal">Seis disciplinas, una sola forma de pensar: comunicar con claridad y verse increíble.</p>
-    </div>
-    <div class="services-grid">
-      <article class="service reveal">
-        <div class="s-top"><span class="s-num">01</span><span class="s-icon"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span></div>
-        <h3>Desarrollo web & software</h3>
-        <p>Sitios, tiendas online y apps web rápidas y responsivas, a la medida, del diseño al código publicado.</p>
-        <ul><li>Sitios web</li><li>E-commerce</li><li>Software / apps</li></ul>
+  <section class="services" id="servicios">
+    <h2 class="services-word" aria-hidden="true">Servicios</h2>
+    <div class="s-list">
+      <article class="s-card reveal">
+        <img src="assets/proyectos/web-galilea.jpg" alt="" loading="lazy" />
+        <div><span class="mono">01</span><h3>Desarrollo web & software</h3><p>Sitios, tiendas online y apps web rápidas y responsivas, a la medida, del diseño al código publicado.</p><a href="#precios" class="pill-line" data-goto-tab="web">Ver tarifas →</a></div>
       </article>
-      <article class="service reveal">
-        <div class="s-top"><span class="s-num">02</span><span class="s-icon"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg></span></div>
-        <h3>Producción audiovisual</h3>
-        <p>Grabación, edición, color y motion graphics. Videos que cuentan historias y retienen la atención.</p>
-        <ul><li>Promocionales</li><li>Reels & shorts</li><li>Aftermovies</li></ul>
+      <article class="s-card right reveal">
+        <img src="assets/galilea/comunidad-01.jpg" alt="" loading="lazy" />
+        <div><span class="mono">02</span><h3>Producción audiovisual</h3><p>Grabación, edición, color y motion graphics. Videos que cuentan historias y retienen la atención.</p><a href="#precios" class="pill-line" data-goto-tab="video">Ver tarifas →</a></div>
       </article>
-      <article class="service reveal">
-        <div class="s-top"><span class="s-num">03</span><span class="s-icon"><svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg></span></div>
-        <h3>Diseño gráfico</h3>
-        <p>Piezas para redes, flyers, banners, impresos y campañas con dirección de arte coherente.</p>
-        <ul><li>Social media</li><li>Flyers</li><li>Campañas</li></ul>
+      <article class="s-card reveal">
+        <img src="assets/galilea/viaje-misionero.jpg" alt="" loading="lazy" />
+        <div><span class="mono">03</span><h3>Diseño gráfico</h3><p>Piezas para redes, flyers, banners, impresos y campañas con dirección de arte coherente.</p><a href="#precios" class="pill-line" data-goto-tab="diseno">Ver tarifas →</a></div>
       </article>
-      <article class="service reveal">
-        <div class="s-top"><span class="s-num">04</span><span class="s-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span></div>
-        <h3>Identidad visual</h3>
-        <p>Logotipos, paletas, tipografías y manuales de marca que hacen que te reconozcan al instante.</p>
-        <ul><li>Logotipo</li><li>Manual de marca</li><li>Papelería</li></ul>
+      <article class="s-card right reveal">
+        <img src="assets/marca/god-is-good-blanco.jpg" alt="" loading="lazy" />
+        <div><span class="mono">04</span><h3>Identidad visual</h3><p>Logotipos, paletas, tipografías y manuales de marca que hacen que te reconozcan al instante.</p><a href="#precios" class="pill-line" data-goto-tab="multimedia">Ver tarifas →</a></div>
       </article>
-      <article class="service reveal">
-        <div class="s-top"><span class="s-num">05</span><span class="s-icon"><svg viewBox="0 0 24 24"><path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13" r="4"/></svg></span></div>
-        <h3>Cobertura de eventos</h3>
-        <p>Foto y video de conferencias, conciertos, bodas y lanzamientos, con entrega rápida para redes.</p>
-        <ul><li>Fotografía</li><li>Video resumen</li><li>Contenido en vivo</li></ul>
+      <article class="s-card reveal">
+        <img src="assets/galilea/comunidad-36.jpg" alt="" loading="lazy" />
+        <div><span class="mono">05</span><h3>Cobertura de eventos</h3><p>Foto y video de conferencias, conciertos, bodas y lanzamientos, con entrega rápida para redes.</p><a href="#precios" class="pill-line" data-goto-tab="bodas">Ver tarifas →</a></div>
       </article>
-      <article class="service reveal">
-        <div class="s-top"><span class="s-num">06</span><span class="s-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M6 8h12"/></svg></span></div>
-        <h3>Media para iglesias</h3>
-        <p>Livestream, gráficos para series de predicación, visuales para pantallas y contenido semanal.</p>
-        <ul><li>Livestream</li><li>Series</li><li>Pantallas</li></ul>
+      <article class="s-card right reveal">
+        <img src="assets/galilea/servicio-dominical.jpg" alt="" loading="lazy" />
+        <div><span class="mono">06</span><h3>Media para iglesias</h3><p>Livestream, gráficos para series de predicación, visuales para pantallas y contenido semanal.</p><a href="#precios" class="pill-line" data-goto-tab="iglesias">Ver tarifas →</a></div>
       </article>
     </div>
   </section>
 
-  <!-- ================= PROYECTOS ================= -->
-  <section class="projects section" id="proyectos">
-    <h2 class="title-xl center reveal">PROYECTOS</h2>
-
-    <div class="proj-grid">
-      <article class="proj reveal">
-        <a class="proj-cover" href="https://iglesiacuadrangulargalilea.org/" target="_blank" rel="noopener"><img src="assets/proyectos/web-galilea.jpg" alt="Sitio web de Iglesia Cuadrangular Galilea" loading="lazy"><span class="tag">Desarrollo web</span></a>
-        <div class="proj-meta"><b>01</b><div><h3>Iglesia Cuadrangular Galilea</h3><p>Sitio web · Fotografía · Diseño</p></div></div>
-        <div class="proj-thumbs"><figure><img src="assets/galilea/comunidad-37.jpg" alt="Congregación en adoración" loading="lazy"><figcaption>Fotografía</figcaption></figure><figure><img src="assets/galilea/santa-cena.jpg" alt="Afiche Santa Cena" loading="lazy"><figcaption>Diseño</figcaption></figure></div>
-        <a class="proj-link" href="https://iglesiacuadrangulargalilea.org/" target="_blank" rel="noopener">Visitar sitio <span>↗</span></a>
-      </article>
-      <article class="proj reveal">
-        <a class="proj-cover" href="https://elohim-desing-ec.github.io/drinka-web/" target="_blank" rel="noopener"><img src="assets/proyectos/web-drinka.jpg" alt="Sitio web de DRINKA" loading="lazy"><span class="tag">Desarrollo web</span></a>
-        <div class="proj-meta"><b>02</b><div><h3>DRINKA by Kai Bobba</h3><p>Sitio web · Pedidos · Tarjeta digital</p></div></div>
-        <div class="proj-thumbs"><figure class="mobile"><img src="assets/proyectos/web-drinka-movil.jpg" alt="DRINKA en celular" loading="lazy"><figcaption>Responsive</figcaption></figure><figure class="mobile"><img src="assets/proyectos/web-drinka-tarjeta.jpg" alt="Tarjeta digital Club DRINKA" loading="lazy"><figcaption>Tarjeta digital</figcaption></figure></div>
-        <a class="proj-link" href="https://elohim-desing-ec.github.io/drinka-web/" target="_blank" rel="noopener">Visitar sitio <span>↗</span></a>
-      </article>
-      <article class="proj reveal">
-        <a class="proj-cover" href="https://elohim-desing-ec.github.io/elohim-webstore/index.html" target="_blank" rel="noopener"><img src="assets/proyectos/web-elohim.jpg" alt="Tienda online ELOHIM" loading="lazy"><span class="tag">E-commerce</span></a>
-        <div class="proj-meta"><b>03</b><div><h3>ELOHIM Webstore</h3><p>Tienda online · Probador 3D · Mi marca</p></div></div>
-        <div class="proj-thumbs"><figure class="product"><img src="assets/marca/jesus-is-king-negro.jpg" alt="Camiseta Jesus is King" loading="lazy"><figcaption>Prenda</figcaption></figure><figure class="product"><img src="assets/marca/la-llama-negro.jpg" alt="Camiseta La llama no se va a apagar" loading="lazy"><figcaption>Prenda</figcaption></figure></div>
-        <a class="proj-link" href="https://elohim-desing-ec.github.io/elohim-webstore/index.html" target="_blank" rel="noopener">Visitar tienda <span>↗</span></a>
-      </article>
-      <article class="proj reveal">
-        <a class="proj-cover" href="https://elohim-desing-ec.github.io/NEXORA-app/#/" target="_blank" rel="noopener"><img src="assets/proyectos/app-nexora-dash.jpg" alt="Dashboard de NEXORA" loading="lazy" style="object-position:center 60%"><span class="tag">Software</span></a>
-        <div class="proj-meta"><b>04</b><div><h3>NEXORA</h3><p>Software de gestión empresarial</p></div></div>
-        <div class="proj-thumbs"><figure><img src="assets/proyectos/app-nexora.jpg" alt="Pantalla de inicio de NEXORA" loading="lazy"><figcaption>Intro animada</figcaption></figure><figure><img src="assets/proyectos/app-nexora-2.jpg" alt="Página de NEXORA" loading="lazy"><figcaption>Landing</figcaption></figure></div>
-        <a class="proj-link" href="https://elohim-desing-ec.github.io/NEXORA-app/#/" target="_blank" rel="noopener">Ver software <span>↗</span></a>
-      </article>
-      <article class="proj reveal">
-        <a class="proj-cover" href="https://iglesiacuadrangulargalilea.org/" target="_blank" rel="noopener"><img src="assets/galilea/v2-inicio-1.jpg" alt="Servicio en Iglesia Galilea" loading="lazy" style="object-position:center"><span class="tag">Cobertura</span></a>
-        <div class="proj-meta"><b>05</b><div><h3>Fotografía & cobertura</h3><p>Servicios · Eventos · Evangelismo</p></div></div>
-        <div class="proj-thumbs"><figure><img src="assets/galilea/comunidad-01.jpg" alt="Equipo de alabanza" loading="lazy"><figcaption>Alabanza</figcaption></figure><figure><img src="assets/galilea/comunidad-36.jpg" alt="Programa navideño" loading="lazy"><figcaption>Eventos</figcaption></figure></div>
-        <a class="proj-link" href="https://iglesiacuadrangulargalilea.org/" target="_blank" rel="noopener">Ver más <span>↗</span></a>
-      </article>
-      <article class="proj reveal">
-        <a class="proj-cover" href="https://iglesiacuadrangulargalilea.org/" target="_blank" rel="noopener"><img src="assets/galilea/viaje-misionero.jpg" alt="Afiche Viaje Misionero" loading="lazy" style="object-position:center"><span class="tag">Campaña</span></a>
-        <div class="proj-meta"><b>06</b><div><h3>Diseño para redes</h3><p>Afiches · Anuncios · Campañas</p></div></div>
-        <div class="proj-thumbs"><figure><img src="assets/galilea/servicio-dominical.jpg" alt="Afiche Servicio Dominical" loading="lazy"><figcaption>Anuncio</figcaption></figure><figure><img src="assets/galilea/evangelismo-1.jpg" alt="Evangelismo" loading="lazy"><figcaption>Fotografía</figcaption></figure></div>
-        <a class="proj-link" href="https://iglesiacuadrangulargalilea.org/" target="_blank" rel="noopener">Ver más <span>↗</span></a>
-      </article>
-    </div>
-  </section>
-
-  <!-- ================= HERRAMIENTAS ================= -->
-  <section class="skills section" id="habilidades">
-    <div class="sec-head">
-      <h2 class="title-lg reveal">HERRAMIENTAS</h2>
-      <p class="sec-sub reveal">Adobe Creative Cloud completo, código para la web y equipo de producción profesional.</p>
-    </div>
-
-    <div class="bento">
-
-      <!-- ADOBE: órbita -->
-      <article class="tile tile-adobe reveal">
-        <header class="tile-head"><span class="kicker">Adobe Creative Cloud</span><h3>Suite completa</h3></header>
-        <div class="adobe-wrap">
-          <div class="orbit" aria-hidden="true">
-            <div class="oring oring-out">
-              <span class="ico" style="--a:0deg;--c:#31A8FF;--b:#001E36"><i>Ps</i></span>
-              <span class="ico" style="--a:90deg;--c:#9999FF;--b:#00005B"><i>Pr</i></span>
-              <span class="ico" style="--a:180deg;--c:#FF3366;--b:#49021F"><i>Id</i></span>
-              <span class="ico" style="--a:270deg;--c:#00E4BB;--b:#00005B"><i>Au</i></span>
-            </div>
-            <div class="oring oring-in">
-              <span class="ico" style="--a:45deg;--c:#FF9A00;--b:#330000"><i>Ai</i></span>
-              <span class="ico" style="--a:135deg;--c:#9999FF;--b:#00005B"><i>Ae</i></span>
-              <span class="ico" style="--a:225deg;--c:#31A8FF;--b:#001E36"><i>Lr</i></span>
-              <span class="ico" style="--a:315deg;--c:#FF61F6;--b:#470137"><i>Xd</i></span>
-            </div>
-            <div class="core"><img src="assets/logo/simbolo.svg" alt="" /></div>
-          </div>
-          <ul class="app-list">
-            <li style="--c:#31A8FF"><b>Photoshop</b><span>Retoque y composición</span></li>
-            <li style="--c:#FF9A00"><b>Illustrator</b><span>Logos y vectores</span></li>
-            <li style="--c:#9999FF"><b>Premiere Pro</b><span>Edición de video</span></li>
-            <li style="--c:#9999FF"><b>After Effects</b><span>Motion graphics</span></li>
-            <li style="--c:#FF3366"><b>InDesign</b><span>Editorial e impresos</span></li>
-            <li style="--c:#31A8FF"><b>Lightroom</b><span>Revelado de fotos</span></li>
-            <li style="--c:#00E4BB"><b>Audition</b><span>Audio y mezcla</span></li>
-            <li style="--c:#FF61F6"><b>Adobe XD</b><span>Prototipos UI</span></li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- DESARROLLO WEB: editor de código -->
-      <article class="tile tile-web reveal">
-        <header class="tile-head"><span class="kicker">Desarrollo web</span><h3>Código a la medida</h3></header>
-        <div class="editor">
-          <div class="editor-bar"><span></span><span></span><span></span><em>eduardo.js</em></div>
-<pre class="code"><code><i>1</i><k>const</k> <v>eduardo</v> = {
-<i>2</i>  rol: <s>"Desarrollador web"</s>,
-<i>3</i>  stack: [<s>"HTML"</s>, <s>"CSS"</s>, <s>"JavaScript"</s>],
-<i>4</i>  proyectos: [<s>"Galilea"</s>, <s>"DRINKA"</s>, <s>"ELOHIM"</s>, <s>"NEXORA"</s>],
-<i>5</i>  disponible: <k>true</k>,
-<i>6</i>};
-<i>7</i>
-<i>8</i><v>eduardo</v>.<f>crear</f>(<s>"tu sitio web"</s>);<span class="caret"></span></code></pre>
-        </div>
-        <div class="tech">
-          <div class="tech-item"><svg viewBox="0 0 32 32"><path fill="#E44D26" d="M5 2h22l-2 23-9 3-9-3z"/><path fill="#F16529" d="M16 26l7.3-2 1.7-19.5H16z"/><path fill="#fff" d="M10 9h12l-.3 3H13l.2 3h8.2l-.6 7-4.8 1.4-4.8-1.4-.3-3.5h3l.2 1.7 1.9.5 1.9-.5.2-2.7H10.5z"/></svg><b>HTML5</b></div>
-          <div class="tech-item"><svg viewBox="0 0 32 32"><path fill="#1572B6" d="M5 2h22l-2 23-9 3-9-3z"/><path fill="#33A9DC" d="M16 26l7.3-2 1.7-19.5H16z"/><path fill="#fff" d="M22 9H10l.3 3h8.4l-.3 3h-7.8l.3 3h7.2l-.4 3.7-1.7.5-1.8-.5-.1-1.7h-3l.3 3.6 4.6 1.4 4.6-1.4z"/></svg><b>CSS3</b></div>
-          <div class="tech-item"><svg viewBox="0 0 32 32"><rect width="28" height="28" x="2" y="2" rx="3" fill="#F7DF1E"/><path fill="#000" d="M19 22.6c.5.9 1.2 1.5 2.4 1.5 1 0 1.7-.5 1.7-1.2 0-.8-.7-1.1-1.8-1.6l-.6-.3c-1.8-.8-3-1.7-3-3.7 0-1.8 1.4-3.2 3.6-3.2 1.6 0 2.7.5 3.5 1.9l-1.9 1.2c-.4-.8-.9-1-1.6-1-.7 0-1.2.5-1.2 1 0 .7.5 1 1.5 1.5l.6.3c2.1.9 3.3 1.8 3.3 3.9 0 2.2-1.8 3.5-4.1 3.5-2.3 0-3.8-1.1-4.5-2.5zm-8.6.2c.4.7.7 1.3 1.6 1.3.8 0 1.4-.3 1.4-1.6v-8.4h2.5v8.5c0 2.6-1.5 3.8-3.8 3.8-2 0-3.2-1.1-3.8-2.4z"/></svg><b>JavaScript</b></div>
-          <div class="tech-item"><svg viewBox="0 0 32 32" fill="none" stroke="#ff2a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="24" height="17" rx="2"/><path d="M11 27h10M16 22v5"/></svg><b>Responsive</b></div>
-        </div>
-      </article>
-
-      <!-- PRODUCCIÓN: visor de cámara -->
-      <article class="tile tile-prod reveal">
-        <div class="vf">
-          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-          <div class="vf-top"><span class="rec"><i></i>REC</span><span>4K · 24 FPS · ISO 800</span></div>
-          <header class="tile-head center-head"><span class="kicker">Producción</span><h3>Detrás de cámara</h3></header>
-          <div class="gear">
-            <div class="g-item"><svg viewBox="0 0 24 24"><path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13" r="4"/></svg><b>Cámara & lentes</b></div>
-            <div class="g-item"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg><b>Sonido</b></div>
-            <div class="g-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" opacity=".35"/></svg><b>Color grading</b></div>
-            <div class="g-item"><svg viewBox="0 0 24 24"><path d="M4 18c4-10 12-10 16 0"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/><circle cx="12" cy="10.5" r="2"/></svg><b>Motion graphics</b></div>
-            <div class="g-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg><b>Livestream</b></div>
-            <div class="g-item"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/></svg><b>Multicámara</b></div>
-            <div class="g-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3l3 7M21 12l-7 3M12 21l-3-7M3 12l7-3"/></svg><b>Fotografía</b></div>
-            <div class="g-item"><svg viewBox="0 0 24 24"><path d="M4 9h16v11H4zM4 9l2-5 14 1-1 4"/><path d="M8 4.3l1.5 4.5M13 4.6l1.5 4.4"/></svg><b>Dirección de arte</b></div>
-          </div>
-          <div class="vf-bottom"><span class="tc" id="timecode">00:00:00:00</span><span class="bat">▮▮▮▯</span></div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ================= PROCESO (sección blanca) ================= -->
-  <section class="process section light" id="proceso">
-    <div class="sec-head">
-      <h2 class="title-lg reveal">CÓMO TRABAJO</h2>
-      <p class="sec-sub reveal">Un proceso claro, para que sepas qué pasa en cada etapa.</p>
-    </div>
+  <!-- ================= PROCESO ================= -->
+  <section class="process" id="proceso">
+    <header class="sec-bar mono reveal"><span>Cómo trabajo</span><span>(05)</span></header>
     <ol class="steps">
-      <li class="reveal"><b>01</b><h3>Descubrir</h3><p>Entiendo tu objetivo, tu público y lo que necesitas lograr.</p></li>
-      <li class="reveal"><b>02</b><h3>Idear</h3><p>Concepto, referencias, guion o wireframe, y plan de producción.</p></li>
-      <li class="reveal"><b>03</b><h3>Crear</h3><p>Diseño, grabación o desarrollo, con revisiones contigo.</p></li>
-      <li class="reveal"><b>04</b><h3>Pulir</h3><p>Edición, color, pruebas y todos los detalles finales.</p></li>
-      <li class="reveal"><b>05</b><h3>Entregar</h3><p>Archivos listos para publicar y acompañamiento después del lanzamiento.</p></li>
+      <li class="reveal"><span class="mono">01</span><h3>Descubrir</h3><p>Entiendo tu objetivo, tu público y lo que necesitas lograr.</p></li>
+      <li class="reveal"><span class="mono">02</span><h3>Idear</h3><p>Concepto, referencias, guion o wireframe, y plan de producción.</p></li>
+      <li class="reveal"><span class="mono">03</span><h3>Crear</h3><p>Diseño, grabación o desarrollo, con revisiones contigo.</p></li>
+      <li class="reveal"><span class="mono">04</span><h3>Pulir</h3><p>Edición, color, pruebas y todos los detalles finales.</p></li>
+      <li class="reveal"><span class="mono">05</span><h3>Entregar</h3><p>Archivos listos para publicar y acompañamiento después del lanzamiento.</p></li>
     </ol>
   </section>
 
-  <!-- ================= IGLESIA ================= -->
-  <section class="church section" id="iglesia">
-    <div class="church-inner">
-      <div class="church-text reveal">
-        <span class="kicker">Ministerio</span>
-        <h2 class="title-lg">CREATIVIDAD AL SERVICIO DE LA IGLESIA</h2>
-        <p>Sirvo en la <a class="inline-link" href="https://iglesiacuadrangulargalilea.org/" target="_blank" rel="noopener">Iglesia Cuadrangular Galilea</a>: hice su sitio web, tomo las fotos y diseño todo lo que se publica en sus redes. Llevo a cada servicio y evento la calidad de una producción profesional.</p>
-        <div class="church-list">
-          <div><b>Livestream</b><span>Transmisión multicámara a YouTube y Facebook</span></div>
-          <div><b>Series</b><span>Branding y gráficos para series de predicación</span></div>
-          <div><b>Pantallas</b><span>Visuales, letras y fondos para la alabanza</span></div>
-          <div><b>Redes</b><span>Clips, reels y diseño semanal</span></div>
-          <div><b>Eventos</b><span>Conferencias, retiros, bautizos y campamentos</span></div>
-          <div><b>Identidad</b><span>Logotipos y marca para ministerios</span></div>
-        </div>
-      </div>
-      <blockquote class="quote reveal">
-        <p>“Todo lo que hagan, háganlo de corazón, como para el Señor.”</p>
-        <cite>Colosenses 3:23</cite>
-      </blockquote>
+  <!-- ================= RESULTADOS ================= -->
+  <section class="results" id="resultados">
+    <header class="sec-bar mono reveal"><span>Resultados + marcas</span><span>Milagro · Ecuador</span></header>
+    <div class="logos reveal">
+      <span class="logo-item"><img class="inv" src="assets/galilea/logo-galilea.png" alt="Iglesia Cuadrangular Galilea" loading="lazy" /></span>
+      <span class="logo-item"><img class="inv" src="assets/marca/logo-blanco.png" alt="ELOHIM" loading="lazy" /></span>
+      <span class="logo-item word w-drinka">DRINKA</span>
+      <span class="logo-item word w-nexora">nexora</span>
+      <span class="logo-item word w-adobe">Adobe&nbsp;CC</span>
+      <span class="logo-item word w-code">&lt;/code&gt;</span>
+    </div>
+    <div class="counters">
+      <div class="counter reveal"><div class="odo" data-odo="5" data-suffix="+">5+</div><p class="mono">Años creando<br />contenido y marcas</p></div>
+      <div class="counter reveal"><div class="odo" data-odo="120" data-suffix="+">120+</div><p class="mono">Proyectos entregados<br />web · diseño · video</p></div>
+      <div class="counter reveal"><div class="odo" data-odo="60" data-suffix="+">60+</div><p class="mono">Eventos cubiertos<br />en foto y video</p></div>
     </div>
   </section>
 
-  <!-- ================= MARCA ================= -->
-  <section class="brand section" id="marca">
-    <div class="sec-head">
-      <h2 class="title-lg reveal">MI MARCA</h2>
-      <p class="sec-sub reveal">Fundé <b>ELOHIM</b>, ropa cristiana con propósito. Diseño las prendas, la identidad de marca, las fotos de producto y la tienda online.</p>
+  <!-- ================= IGLESIA (oscuro) ================= -->
+  <section class="church" id="iglesia">
+    <figure class="church-img reveal"><img src="assets/galilea/comunidad-14.jpg" alt="Iglesia Cuadrangular Galilea" loading="lazy" /></figure>
+    <div class="church-text">
+      <p class="mono-label reveal">● Ministerio</p>
+      <h2 class="stack light reveal">Creatividad<br />al servicio<br />de la iglesia</h2>
+      <p class="church-p reveal">Sirvo en la <a href="https://iglesiacuadrangulargalilea.org/" target="_blank" rel="noopener">Iglesia Cuadrangular Galilea</a>: hice su sitio web, tomo las fotos y diseño todo lo que se publica en sus redes. Llevo a cada servicio y evento la calidad de una producción profesional.</p>
+      <ul class="church-list mono reveal">
+        <li><b>Livestream</b><span>Transmisión multicámara a YouTube y Facebook</span></li>
+        <li><b>Series</b><span>Branding y gráficos para series de predicación</span></li>
+        <li><b>Pantallas</b><span>Visuales, letras y fondos para la alabanza</span></li>
+        <li><b>Redes</b><span>Clips, reels y diseño semanal</span></li>
+        <li><b>Eventos</b><span>Conferencias, retiros, bautizos y campamentos</span></li>
+        <li><b>Identidad</b><span>Logotipos y marca para ministerios</span></li>
+      </ul>
+      <blockquote class="quote reveal"><p>“Todo lo que hagan, háganlo de corazón, como para el Señor.”</p><cite class="mono">Colosenses 3:23</cite></blockquote>
     </div>
-    <div class="brand-layout">
-      <div class="brand-col">
-        <a class="brand-hero reveal" href="https://elohim-desing-ec.github.io/elohim-webstore/index.html" target="_blank" rel="noopener">
-          <img src="assets/proyectos/web-elohim.jpg" alt="ELOHIM, ropa cristiana" loading="lazy" style="object-position:right center" />
-          <div class="brand-overlay">
-            <span class="kicker">Ropa cristiana · Ecuador</span>
-            <img class="brand-logo" src="assets/marca/logo-blanco.png" alt="ELOHIM" />
-            <p class="brand-claim">Moda con propósito. Fe con identidad.</p>
-            <span class="pill pill-grad">Ver colección ↗</span>
-          </div>
-        </a>
-        <div class="brand-items">
-          <div class="ph product reveal"><img src="assets/marca/chosen-negro.jpg" alt="Camiseta Chosen" loading="lazy"><p>Chosen</p></div>
-          <div class="ph product reveal"><img src="assets/marca/romanos-8-18-blanco.jpg" alt="Camiseta Romanos 8:18" loading="lazy"><p>Romanos 8:18</p></div>
-          <div class="ph product reveal"><img src="assets/marca/salmos-23-4-verde.jpg" alt="Camiseta Salmos 23:4" loading="lazy"><p>Salmos 23:4</p></div>
-        </div>
-      </div>
-      <div class="elohim-precios reveal" id="elohimPrecios"></div>
+  </section>
+
+  <!-- ================= MI MARCA ================= -->
+  <section class="brand" id="marca">
+    <header class="sec-bar mono reveal"><span>Mi marca</span><span>Ropa cristiana · Ecuador</span></header>
+    <div class="brand-top">
+      <h2 class="brand-word reveal">Elohim</h2>
+      <p class="brand-claim reveal">Fundé <b>ELOHIM</b>, ropa cristiana con propósito. Diseño las prendas, la identidad, las fotos de producto y la tienda online. <em>Moda con propósito. Fe con identidad.</em></p>
     </div>
+    <div class="brand-grid">
+      <a class="brand-hero reveal" href="https://elohim-desing-ec.github.io/elohim-webstore/index.html" target="_blank" rel="noopener">
+        <img src="assets/proyectos/web-elohim.jpg" alt="ELOHIM, ropa cristiana" loading="lazy" style="object-position:right center" />
+        <span class="pill-dark">Ver colección ↗</span>
+      </a>
+      <figure class="ph prod reveal"><img src="assets/marca/chosen-negro.jpg" alt="Camiseta Chosen" loading="lazy" /><figcaption class="mono"><span>Chosen</span><span>Negro</span></figcaption></figure>
+      <figure class="ph prod reveal"><img src="assets/marca/romanos-8-18-blanco.jpg" alt="Camiseta Romanos 8:18" loading="lazy" /><figcaption class="mono"><span>Romanos 8:18</span><span>Blanco</span></figcaption></figure>
+      <figure class="ph prod reveal"><img src="assets/marca/salmos-23-4-verde.jpg" alt="Camiseta Salmos 23:4" loading="lazy" /><figcaption class="mono"><span>Salmos 23:4</span><span>Verde</span></figcaption></figure>
+    </div>
+    <div class="elohim-precios reveal" id="elohimPrecios"></div>
     <div class="elohim-extra reveal" id="elohimExtra"></div>
   </section>
 
   <!-- ================= PRECIOS (datos en js/precios.js) ================= -->
-  <section class="pricing section" id="precios">
-    <div class="sec-head">
-      <h2 class="title-xl reveal">PRECIOS</h2>
-      <p class="sec-sub reveal">Planes claros, en dólares. Elige el que necesitas y escríbeme por WhatsApp para empezar.</p>
-    </div>
+  <section class="pricing" id="precios">
+    <h2 class="huge reveal">Precios</h2>
+    <p class="pricing-sub reveal">Planes claros, en dólares. Elige el que necesitas y escríbeme por WhatsApp para empezar.</p>
     <div class="price-tabs" id="priceTabs" role="tablist" aria-label="Categorías de precios"></div>
     <div id="pricePanels"></div>
   </section>
 
   <!-- ================= TESTIMONIOS ================= -->
   <!-- Oculto hasta tener testimonios reales: quita "hidden" para mostrarlo -->
-  <section class="testi section" id="testimonios" hidden>
-    <h2 class="title-xl center reveal">LO QUE DICEN</h2>
+  <section class="testi" id="testimonios" hidden>
+    <header class="sec-bar mono"><span>Lo que dicen</span><span>(03)</span></header>
     <div class="testi-grid">
-      <figure class="t-card reveal"><p>“[Testimonio de un cliente. Pídele a alguien con quien trabajaste 2 o 3 frases sobre la experiencia.]”</p><figcaption><span class="av">A</span><div><b>[Nombre]</b><small>[Cargo / Empresa]</small></div></figcaption></figure>
-      <figure class="t-card reveal"><p>“[Testimonio de un pastor o líder de iglesia sobre la producción o el livestream.]”</p><figcaption><span class="av">B</span><div><b>[Nombre]</b><small>[Iglesia]</small></div></figcaption></figure>
-      <figure class="t-card reveal"><p>“[Testimonio sobre un evento que cubriste: foto, video o aftermovie.]”</p><figcaption><span class="av">C</span><div><b>[Nombre]</b><small>[Evento]</small></div></figcaption></figure>
+      <figure class="t-card"><p>“[Testimonio de un cliente.]”</p><figcaption class="mono">[Nombre] — [Empresa]</figcaption></figure>
+      <figure class="t-card"><p>“[Testimonio de un pastor o líder de iglesia.]”</p><figcaption class="mono">[Nombre] — [Iglesia]</figcaption></figure>
+      <figure class="t-card"><p>“[Testimonio sobre un evento que cubriste.]”</p><figcaption class="mono">[Nombre] — [Evento]</figcaption></figure>
     </div>
   </section>
 
-  <!-- ================= CONTACTO (blanco) ================= -->
-  <section class="contact section light" id="contacto">
-    <div class="contact-grid">
-      <div>
-        <span class="orb o7"></span>
-        <h2 class="title-xl reveal">PONTE EN<br />CONTACTO</h2>
-        <a href="mailto:eduardstudio2026@gmail.com" class="mail reveal">eduardstudio2026@gmail.com ↗</a>
-      </div>
-      <div class="c-list reveal">
-        <a class="c-row" href="https://wa.me/593969897356" target="_blank" rel="noopener"><small>WhatsApp</small><span>0969 897 356</span><i>↗</i></a>
-        <!-- Redes ocultas hasta tener los enlaces: quita "hidden" y pon tu usuario -->
-        <a class="c-row" hidden href="https://instagram.com/" target="_blank" rel="noopener"><small>Instagram</small><span>@tuusuario</span><i>↗</i></a>
-        <a class="c-row" hidden href="#" target="_blank" rel="noopener"><small>YouTube</small><span>/tucanal</span><i>↗</i></a>
-        <a class="c-row" hidden href="#" target="_blank" rel="noopener"><small>Behance</small><span>/tuusuario</span><i>↗</i></a>
-        <div class="c-row"><small>Ubicación</small><span>Milagro, Ecuador</span></div>
-      </div>
+  <!-- ================= CONTACTO ================= -->
+  <section class="contact" id="contacto">
+    <p class="mono-label reveal">● Contacto</p>
+    <h2 class="contact-title reveal">Hablemos<br /><em>de tu proyecto</em></h2>
+    <a href="mailto:eduardstudio2026@gmail.com" class="mail reveal">eduardstudio2026@gmail.com <span>↗</span></a>
+    <div class="c-list reveal">
+      <a class="c-row" href="https://wa.me/593969897356" target="_blank" rel="noopener"><small class="mono">WhatsApp</small><span>0969 897 356</span><i>↗</i></a>
+      <!-- Redes ocultas hasta tener los enlaces: quita "hidden" y pon tu usuario -->
+      <a class="c-row" hidden href="https://instagram.com/" target="_blank" rel="noopener"><small class="mono">Instagram</small><span>@tuusuario</span><i>↗</i></a>
+      <a class="c-row" hidden href="#" target="_blank" rel="noopener"><small class="mono">YouTube</small><span>/tucanal</span><i>↗</i></a>
+      <a class="c-row" hidden href="#" target="_blank" rel="noopener"><small class="mono">Behance</small><span>/tuusuario</span><i>↗</i></a>
+      <div class="c-row"><small class="mono">Ubicación</small><span>Milagro, Ecuador</span><i></i></div>
     </div>
   </section>
 
   <!-- ================= FOOTER ================= -->
   <footer class="footer">
-    <div class="footer-top">
-      <h2 class="footer-name">EDUARDO<br />LARA</h2>
-      <div class="footer-cols">
-        <div><small>Menú</small><a href="#sobre-mi">Sobre mí</a><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#precios">Precios</a><a href="#contacto">Contacto</a></div>
-        <div hidden><small>Redes</small><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">Behance</a><a href="#">TikTok</a></div>
-      </div>
-    </div>
-    <div class="shapes" aria-hidden="true">
-      <span class="sh s1"></span><span class="sh s2"></span><span class="sh s3"></span><span class="sh s4"></span><span class="sh s5"></span><span class="sh s6"></span><span class="sh s7"></span><span class="sh s8"></span>
-    </div>
-    <div class="footer-bar">
-      <p>© <span id="year"></span> Eduardo Lara. Todos los derechos reservados.</p>
+    <div class="footer-bar mono">
+      <span>© <span id="year"></span> Eduardo Lara</span>
+      <nav><a href="#sobre-mi">Sobre mí</a><a href="#trabajos">Trabajos</a><a href="#servicios">Servicios</a><a href="#precios">Precios</a></nav>
       <a href="#inicio">Volver arriba ↑</a>
     </div>
+    <p class="footer-name" aria-hidden="true">eduardolara</p>
   </footer>
 
   <script src="js/precios.js"></script>
