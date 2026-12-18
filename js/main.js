@@ -27,6 +27,7 @@ setInterval(tickClock, 15000);
 const hero = document.querySelector('.hero');
 const heroName = document.getElementById('heroName');
 const heroPhoto = document.querySelector('.hero-photo');
+const heroFog = document.querySelector('.hero-fog');
 const heroBlack = document.getElementById('heroBlack');
 const manifesto = document.getElementById('manifesto');
 const target = heroName.querySelector('.zoom-target');
@@ -59,6 +60,7 @@ const renderHero = () => {
       heroName.style.transform = `translate3d(0,0,0) scale(${(1 + Math.pow(z, 2.2) * 13).toFixed(3)})`;
       heroPhoto.style.transform = `translate3d(${isMobile() ? -50 : -38}%,0,0) scale(${(1 + z * 0.12).toFixed(3)})`;
       heroPhoto.style.opacity = (1 - clamp((z - 0.25) / 0.4)).toFixed(3);
+      if (heroFog) heroFog.style.opacity = (1 - clamp(z / 0.3)).toFixed(3);
     }
     heroBlack.style.opacity = clamp((p - 0.3) / 0.2).toFixed(3);
     const m = clamp((p - 0.52) / 0.2);

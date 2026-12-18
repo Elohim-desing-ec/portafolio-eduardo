@@ -146,11 +146,18 @@ ul, ol { list-style: none; }
   font-family: var(--f-display); font-weight: 800; font-stretch: 100%;
   font-size: min(15.6vw, 270px); line-height: .8; letter-spacing: -.065em;
   color: var(--ink);
-  -webkit-text-stroke: .045em var(--bone); paint-order: stroke fill;
   transform-origin: 50% 50%;
   will-change: transform;
   backface-visibility: hidden;
   z-index: 2;
+}
+.hero-name, .hero-fog { position: absolute; top: 56%; font-size: min(15.6vw, 270px); }
+/* degradado suave detrás del nombre: separa las letras de la foto sin borde */
+.hero-fog {
+  left: 0; right: 0; height: 1.9em; margin-top: -.55em;
+  background: radial-gradient(ellipse 62% 50% at 50% 50%,
+    rgba(236,235,231,.94) 0%, rgba(236,235,231,.82) 38%, rgba(236,235,231,.45) 66%, rgba(236,235,231,0) 100%);
+  pointer-events: none; z-index: 1; will-change: opacity;
 }
 .hero-role { position: absolute; right: var(--pad); top: 47%; text-align: right; line-height: 1.6; z-index: 3; }
 .hero-works { position: absolute; left: var(--pad); bottom: 26px; display: flex; align-items: center; gap: 10px; z-index: 3; }
@@ -501,6 +508,7 @@ a.c-row:hover i { transform: translate(-4px, -4px) rotate(0deg); }
 
   .hero-photo { height: 58%; max-width: none; transform: translateX(-50%); }
   .hero-name { top: 21%; font-size: 16.2vw; }
+  .hero-fog { display: none; }
   .hero-role { top: calc(21% + 18vw); right: var(--pad); }
   .hero-works, .hero-scroll { z-index: 3; background: var(--bone); padding: 4px 8px; border-radius: 99px; }
 
@@ -545,12 +553,14 @@ a.c-row:hover i { transform: translate(-4px, -4px) rotate(0deg); }
 @media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
   .hero-photo { height: 64%; }
   .hero-name { top: 19%; font-size: 15vw; }
+  .hero-fog { display: none; }
   .hero-role { top: calc(19% + 16vw); }
 }
 /* celular en horizontal */
 @media (max-height: 520px) and (orientation: landscape) {
   .hero-photo { height: 96%; }
-  .hero-name { top: 50%; font-size: 13vw; }
+  .hero-name, .hero-fog { top: 50%; font-size: 13vw; }
+  .hero-fog { display: block; }
   .hero-role, .hero-scroll { display: none; }
   .menu-links a { font-size: clamp(26px, 8vh, 60px); }
   .menu-photo { display: none; }
