@@ -11,6 +11,7 @@ const setMenu = open => {
   menuBtn.setAttribute('aria-expanded', open);
   menuLabel.textContent = open ? 'Cerrar' : 'Menú';
   document.body.style.overflow = open ? 'hidden' : '';
+  document.body.classList.toggle('menu-open', open);
 };
 menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
 menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
@@ -190,4 +191,14 @@ document.getElementById('year').textContent = new Date().getFullYear();
     if (Math.abs(dx) > 50) show(dx < 0 ? i + 1 : i - 1);
     touchX = null;
   });
+})();
+
+/* ---------- Botón flotante de WhatsApp: aparece al bajar ---------- */
+(() => {
+  const wa = document.getElementById('waFloat');
+  if (!wa) return;
+  let t = false;
+  const upd = () => { t = false; wa.classList.toggle('show', window.scrollY > window.innerHeight * 0.6); };
+  window.addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
 })();

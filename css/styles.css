@@ -656,3 +656,25 @@ a.c-row:hover i { transform: translate(-4px, -4px) rotate(0deg); }
   .odo-strip { transition: none; }
   .menu, .menu-links a { transition: none !important; }
 }
+
+/* ================= WHATSAPP FLOTANTE ================= */
+picture { display: contents; }
+.wa-float {
+  position: fixed; right: var(--pad); bottom: 20px; z-index: 85;
+  display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 20px 0 15px; border-radius: 99px;
+  background: var(--ink); color: var(--bone);
+  box-shadow: 0 0 0 1px rgba(236,235,231,.18), 0 10px 30px rgba(0,0,0,.22);
+  opacity: 0; transform: translateY(16px) scale(.96); pointer-events: none;
+  transition: opacity .4s var(--ease), transform .4s var(--ease), background-color .25s, color .25s;
+}
+.wa-float.show { opacity: 1; transform: none; pointer-events: auto; }
+.wa-float svg { width: 22px; height: 22px; flex: none; }
+.wa-float:hover { background: var(--bone); color: var(--ink); box-shadow: 0 0 0 1px var(--ink), 0 10px 30px rgba(0,0,0,.22); }
+.wa-float:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+body.menu-open .wa-float { opacity: 0; pointer-events: none; }
+@media (max-width: 760px) {
+  .wa-float { width: 54px; height: 54px; padding: 0; justify-content: center; bottom: 16px; right: 16px; }
+  .wa-float span { display: none; }
+  .wa-float svg { width: 26px; height: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { .wa-float { transition: none; } }
